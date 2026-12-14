@@ -1,5 +1,6 @@
 // Командный проект. Группа ПИ-64.
 #include <iostream>
+#include "polyukh.h"
 
 // === БЛОК ПОДКЛЮЧЕНИЙ ===
 // === КОНЕЦ БЛОКА ПОДКЛЮЧЕНИЙ ===
@@ -11,6 +12,8 @@ int main() {
     do {
         cout << "\n=== Командный проект: сборник расчётов ===\n";
         // === БЛОК МЕНЮ ===
+                cout << "1. Площадь сектора\n";
+        cout << "2. Длина дуги\n";
         // === КОНЕЦ БЛОКА МЕНЮ ===
         cout << "0. Выход\n";
         cout << "Выберите пункт: ";
@@ -18,6 +21,18 @@ int main() {
 
         switch (choice) {
         // === БЛОК ОБРАБОТКИ ===
+                case 1: {
+            double r, alpha;
+            if (readSectorData(r, alpha))
+                cout << "Площадь сектора S = " << sectorArea(r, alpha) << " кв. ед.\n";
+            break;
+        }
+        case 2: {
+            double r, alpha;
+            if (readSectorData(r, alpha))
+                cout << "Длина дуги l = " << arcLength(r, alpha) << " ед.\n";
+            break;
+        }
         // === КОНЕЦ БЛОКА ОБРАБОТКИ ===
         case 0:
             cout << "Работа завершена.\n";
