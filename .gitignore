@@ -1,0 +1,9 @@
+*.o
+*.out
+*.exe
+*.app
+app
+.DS_Store
+*.dSYM/
+build/
+.vscode/
